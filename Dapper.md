@@ -1,4 +1,4 @@
-Dapper makes it easy to correctly parameterize queries, easily execute queries and turn results into objects. It does so efficiently and in easy to understand and execute code.
+Dapper makes it easy to correctly parameterise queries, easily execute queries and turn results into objects. It does so efficiently and in easy to understand and execute code.
 
 Here are a few examples of Dapper used within the MEX API:
 
