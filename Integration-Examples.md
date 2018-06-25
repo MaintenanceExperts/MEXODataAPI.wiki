@@ -131,7 +131,15 @@ static void ProcessReadingForAsset(string assetNumber)
 ```
 ### Creating a Work Order
 Now let's have a look at creating a brand new Work Order.
-#### Parameters
+#### Essential Parameters
+* Work Order ID – New Work Order ID
+* Work Order Number - New Work Order Number incremented from last work order number used
+* Asset ID – The Asset to be used on the Work Order
+* Raised date time
+* Work Order Status ID – Status of the Work order
+* Created by – User that created the Work Order. In this case Admin 
+* Created date time
+
 ```
 static WorkOrder CreateWorkOrderWithAssetAndWorkOrderDescription(string assetNumber, string workOrderDescription)
         {
