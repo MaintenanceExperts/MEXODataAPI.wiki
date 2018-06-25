@@ -32,6 +32,8 @@ static Asset GetAssetWithAssetNumber(string assetNumber)
 ## Writing Data To MEX
 OData has a number of functions that allow for whole sets of data to be inserted in the MEX database. 
 
+Let's start by creating a new request.
+
 ### Creating a Request
 #### Parameters
 * Request ID
@@ -93,6 +95,7 @@ static void CreateRequestWithDescription(string requestDescription)
         }
 ```
 ### Adding a Reading
+Collecting and entering readings is a strenuous task. With WiFi enabled equipment and the right interface, it is possible to insert reading directly into MEX, given the asset reading type exists in the database.
 ```
 static void ProcessReadingForAsset(string assetNumber)
         {
@@ -127,6 +130,8 @@ static void ProcessReadingForAsset(string assetNumber)
         }
 ```
 ### Creating a Work Order
+Now let's have a look at creating a brand new Work Order.
+#### Parameters
 ```
 static WorkOrder CreateWorkOrderWithAssetAndWorkOrderDescription(string assetNumber, string workOrderDescription)
         {
