@@ -15,7 +15,7 @@ In order to standardise the use of the MEX API we have also created a visual stu
 * [Prerequisites](Prerequisites)
 * [Authentication](Authentication)
 * Integration Examples
-* Dapper
-* Exposed Entities
+* [Dapper](Dapper)
+* [Exposed Entities](Exposed-Entities)
 * [MEX Support Disclaimer](Support-Disclaimer)
 * [Resources](Resources)
