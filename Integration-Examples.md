@@ -46,53 +46,53 @@ Let's start by creating a new request.
 * Modified Date
 ```
 static void CreateRequestWithDescription(string requestDescription)
-        {
-            // these are the only valid approval statuses
-            const string
-                pendingApproval = "Pending Approval",
-                approved = "Approved",
-                declined = "Declined";
+{
+    // these are the only valid approval statuses
+    const string
+         pendingApproval = "Pending Approval",
+         approved = "Approved",
+         declined = "Declined";
 
-            // call GetRequestNumber to retrieve a valid unused request number
-            ODataFunctionImportQueryableData requestNumber = DataToken.CreateQuery<ODataFunctionImportQueryableData>("GetRequestNumber").Execute().FirstOrDefault();
+    // call GetRequestNumber to retrieve a valid unused request number
+    ODataFunctionImportQueryableData requestNumber = DataToken.CreateQuery<ODataFunctionImportQueryableData>("GetRequestNumber").Execute().FirstOrDefault();
 
-            Request newRequest = Request.CreateRequest(
-                0, // request ID
-                int.Parse(requestNumber.FieldValue), // request number
-                false, // is cancelled
-                false, // is completed
-                0, // estimated cost
-                1, // created by
-                DateTime.Now, // created date
-                1, // modified by
-                DateTime.Now, // modified date
-                false // is accepted by requester
-                );
+    Request newRequest = Request.CreateRequest(
+         0, // request ID
+         int.Parse(requestNumber.FieldValue), // request number
+         false, // is cancelled
+         false, // is completed
+         0, // estimated cost
+         1, // created by
+         DateTime.Now, // created date
+         1, // modified by
+         DateTime.Now, // modified date
+         false // is accepted by requester
+     );
 
-            newRequest.RequestedByContactID = 1;
-            newRequest.RequestDescription = requestDescription;
+     newRequest.RequestedByContactID = 1;
+     newRequest.RequestDescription = requestDescription;
 
-            // AddToRequests so when SaveChanges is called it gets persisted
-            DataToken.AddToRequests(newRequest);
-            DataToken.SaveChanges();
+     // AddToRequests so when SaveChanges is called it gets persisted
+     DataToken.AddToRequests(newRequest);
+     DataToken.SaveChanges();
 
-            // Requests need a RecordApproval database entry to be valid
-            RecordApproval newRequestRecordApproval = RecordApproval.CreateRecordApproval(
-                0, // record approval ID
-                nameof(Request), // entity Name
-                newRequest.RequestID, // request ID
-                pendingApproval, // approval status
-                1, // approved by
-                DateTime.Now, // approved date time
-                1, // created by
-                DateTime.Now, // created date
-                1, // modified by
-                DateTime.Now // modified date
-                );
+     // Requests need a RecordApproval database entry to be valid
+     RecordApproval newRequestRecordApproval = RecordApproval.CreateRecordApproval(
+         0, // record approval ID
+         nameof(Request), // entity Name
+         newRequest.RequestID, // request ID
+         pendingApproval, // approval status
+         1, // approved by
+         DateTime.Now, // approved date time
+         1, // created by
+         DateTime.Now, // created date
+         1, // modified by
+         DateTime.Now // modified date
+     );
 
-            DataToken.AddToRecordApprovals(newRequestRecordApproval);
-            DataToken.SaveChanges();
-        }
+     DataToken.AddToRecordApprovals(newRequestRecordApproval);
+     DataToken.SaveChanges();
+}
 ```
 ### Adding a Reading
 Collecting and entering readings is a strenuous task. With WiFi enabled equipment and the right interface, it is possible to insert reading directly into MEX, given the asset reading type exists in the database.
