@@ -18,4 +18,4 @@ In order to standardise the use of the MEX API we have also created a visual stu
 * Dapper
 * Exposed Entities
 * [MEX Support Disclaimer](Support-Disclaimer)
-* Resources
+* [Resources](Resources)
