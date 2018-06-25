@@ -6,9 +6,7 @@ MEX has chosen to use OData version 3.0 as our API source as it allows us to foc
 
 Whether it is inserting new records or extracting custom information as required, MEX API through OData allows for more robust integration with the MEX Database.
 
-This document provides information on all things MEX API. Including the OData version and functions available, examples of how the API works, a list of exposed entities from the MEX Database (limited to essential tables, views and extensions), level of support we provide and resources to help you get the most out of MEX API.
-
-In order to standardise the use of the MEX API we have also created a visual studio project with defined libraries to allow for easier explanation and use of the code. Throughout this document we will be using examples from this project so feel free to download it here and follow the code: 
+This Wiki provides information on all things MEX API. Including the OData version and functions available, examples of how the API works, a list of exposed entities from the MEX Database (limited to essential tables, views and extensions), level of support we provide and resources to help you get the most out of MEX API.
 
 ## Content
 
