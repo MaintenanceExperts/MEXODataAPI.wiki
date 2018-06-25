@@ -98,36 +98,36 @@ static void CreateRequestWithDescription(string requestDescription)
 Collecting and entering readings is a strenuous task. With WiFi enabled equipment and the right interface, it is possible to insert reading directly into MEX, given the asset reading type exists in the database.
 ```
 static void ProcessReadingForAsset(string assetNumber)
-        {
-            bool 
-                pIsDisregardHoursValidation = true,
-                pIsOverwriteOldReading = true,
-                pCheckIdentical = true,
-                pIsUpdateComponents = false;
+{
+     bool 
+         pIsDisregardHoursValidation = true,
+         pIsOverwriteOldReading = true,
+         pCheckIdentical = true,
+         pIsUpdateComponents = false;
 
-            DateTime pCompletedDateTime = DateTime.Now;
+     DateTime pCompletedDateTime = DateTime.Now;
 
-            int pFrequencyTypeID = DataToken.FrequencyTypes.Where(y => y.FrequencyTypeName == "Hours").FirstOrDefault().FrequencyTypeID,
-                pAssetID = GetAssetWithAssetNumber(assetNumber).AssetID,
-                pCreatedContactID = 1,
-                pLanguageNameID = 1,
-                pNewReading = 5;
+     int pFrequencyTypeID = DataToken.FrequencyTypes.Where(y => y.FrequencyTypeName == "Hours").FirstOrDefault().FrequencyTypeID,
+     pAssetID = GetAssetWithAssetNumber(assetNumber).AssetID,
+     pCreatedContactID = 1,
+     pLanguageNameID = 1,
+     pNewReading = 5;
 
-            var request = DataToken.CreateQuery<ODataFunctionImportQueryableData>("ProcessReading")
-                .AddQueryOption(nameof(pFrequencyTypeID), pFrequencyTypeID)
-                .AddQueryOption(nameof(pNewReading), $"'{pNewReading}'")
-                .AddQueryOption(nameof(pCompletedDateTime), $"'{pCompletedDateTime.ToString("yyyy-MM-dd hh:mm:ss")}'")
-                .AddQueryOption(nameof(pAssetID), pAssetID)
-                .AddQueryOption(nameof(pIsUpdateComponents), $"'{pIsUpdateComponents}'")
-                .AddQueryOption(nameof(pCreatedContactID), pCreatedContactID)
-                .AddQueryOption(nameof(pIsDisregardHoursValidation), $"'{pIsDisregardHoursValidation}'")
-                .AddQueryOption(nameof(pIsOverwriteOldReading), $"'{pIsOverwriteOldReading}'")
-                .AddQueryOption(nameof(pCheckIdentical), $"'{pCheckIdentical}'")
-                .AddQueryOption(nameof(pLanguageNameID), pLanguageNameID);
+     var request = DataToken.CreateQuery<ODataFunctionImportQueryableData>("ProcessReading")
+         .AddQueryOption(nameof(pFrequencyTypeID), pFrequencyTypeID)
+         .AddQueryOption(nameof(pNewReading), $"'{pNewReading}'")
+         .AddQueryOption(nameof(pCompletedDateTime), $"'{pCompletedDateTime.ToString("yyyy-MM-dd hh:mm:ss")}'")
+         .AddQueryOption(nameof(pAssetID), pAssetID)
+         .AddQueryOption(nameof(pIsUpdateComponents), $"'{pIsUpdateComponents}'")
+         .AddQueryOption(nameof(pCreatedContactID), pCreatedContactID)
+         .AddQueryOption(nameof(pIsDisregardHoursValidation), $"'{pIsDisregardHoursValidation}'")
+         .AddQueryOption(nameof(pIsOverwriteOldReading), $"'{pIsOverwriteOldReading}'")
+         .AddQueryOption(nameof(pCheckIdentical), $"'{pCheckIdentical}'")
+         .AddQueryOption(nameof(pLanguageNameID), pLanguageNameID);
 
-            ODataFunctionImportQueryableData result = request.Execute().FirstOrDefault();
-            Debug.WriteLine(result.FieldValue);
-        }
+     ODataFunctionImportQueryableData result = request.Execute().FirstOrDefault();
+     Debug.WriteLine(result.FieldValue);
+}
 ```
 ### Creating a Work Order
 Now let's have a look at creating a brand new Work Order.
@@ -142,112 +142,111 @@ Now let's have a look at creating a brand new Work Order.
 
 ```
 static WorkOrder CreateWorkOrderWithAssetAndWorkOrderDescription(string assetNumber, string workOrderDescription)
-        {
-            // call the GetWorkOrderDefaults service operation to retrieve a valid unused work order number and default status ID
-            List<ODataFunctionImportQueryableData> workOrderDefaults = DataToken.CreateQuery<ODataFunctionImportQueryableData>("GetWorkOrderDefaults").Execute().ToList();
-            string
-                workOrderNumber = workOrderDefaults[0].FieldValue,
-                workOrderStatusID = workOrderDefaults[1].FieldValue;
+{
+     // call the GetWorkOrderDefaults service operation to retrieve a valid unused work order number and default status ID
+     List<ODataFunctionImportQueryableData> workOrderDefaults = DataToken.CreateQuery<ODataFunctionImportQueryableData>("GetWorkOrderDefaults").Execute().ToList();
+     string
+         workOrderNumber = workOrderDefaults[0].FieldValue,
+         workOrderStatusID = workOrderDefaults[1].FieldValue;
 
-            Asset workOrderAsset = GetAssetWithAssetNumber(assetNumber);
+     Asset workOrderAsset = GetAssetWithAssetNumber(assetNumber);
 
-            // create new entities by using the static Create[Entity] method on each class
-            // this will ensure you supply parameters for every field which is not nullable
+     // create new entities by using the static Create[Entity] method on each class
+     // this will ensure you supply parameters for every field which is not nullable
 
-            WorkOrder newWorkOrder = WorkOrder.CreateWorkOrder(
-                0, // work order id
-                int.Parse(workOrderNumber), // work order number
-                workOrderAsset.AssetID, // asset ID
-                false, // is group work order
-                DateTime.Now, // raised date time
-                false, // is history created 
-                0, // overall duration hours
-                int.Parse(workOrderStatusID), // work order status ID
-                0, // estimated labour cost 
-                0, // estimated material cost
-                0, // estimated other cost 
-                0, // actual labour cost 
-                0, // actual material cost 
-                0, // actual other cost
-                false, // is printed
-                0, // progress indicator percentage
-                0, // down time hours 
-                0, // repair time hours
-                false, // is quoted amount invoiced
-                1, // created by
-                DateTime.Now, // created date time
-                1, // modified by
-                DateTime.Now, // modified date time
-                0, // contractor quote amount
-                "Standard", // work order format
-                false, // is completed by contractor 
-                false, // is contractor work order 
-                false, // is contractor invoice paid
-                false // is audit
-                );
+     WorkOrder newWorkOrder = WorkOrder.CreateWorkOrder(
+         0, // work order id
+         int.Parse(workOrderNumber), // work order number
+         workOrderAsset.AssetID, // asset ID
+         false, // is group work order
+         DateTime.Now, // raised date time
+         false, // is history created 
+         0, // overall duration hours
+         int.Parse(workOrderStatusID), // work order status ID
+         0, // estimated labour cost 
+         0, // estimated material cost
+         0, // estimated other cost 
+         0, // actual labour cost 
+         0, // actual material cost 
+         0, // actual other cost
+         false, // is printed
+         0, // progress indicator percentage
+         0, // down time hours 
+         0, // repair time hours
+         false, // is quoted amount invoiced
+         1, // created by
+         DateTime.Now, // created date time
+         1, // modified by
+         DateTime.Now, // modified date time
+         0, // contractor quote amount
+         "Standard", // work order format
+         false, // is completed by contractor 
+         false, // is contractor work order 
+         false, // is contractor invoice paid
+         false // is audit
+     );
 
-            newWorkOrder.WorkOrderDescription = workOrderDescription;
+     newWorkOrder.WorkOrderDescription = workOrderDescription;
 
-            DataToken.AddToWorkOrders(newWorkOrder);
-            DataToken.SaveChanges();
+     DataToken.AddToWorkOrders(newWorkOrder);
+     DataToken.SaveChanges();
 
-            Debug.WriteLine($"Work Order Number {newWorkOrder.WorkOrderNumber} was created with Work Order ID {newWorkOrder.WorkOrderID}");
+     Debug.WriteLine($"Work Order Number {newWorkOrder.WorkOrderNumber} was created with Work Order ID {newWorkOrder.WorkOrderID}");
 
-            return newWorkOrder;
-        }
+     return newWorkOrder;
+}
 ```
 ### Closing a Work Order
 ```
 static void CloseWorkOrderWithWorkOrderNumber(int workOrderNumberToClose)
-        {
-            WorkOrder workOrderToClose = GetWorkOrderWithWorkOrderNumber(workOrderNumberToClose);
+{
+     WorkOrder workOrderToClose = GetWorkOrderWithWorkOrderNumber(workOrderNumberToClose);
 
-            ODataFunctionImportQueryableData result = DataToken.CreateQuery<ODataFunctionImportQueryableData>("CloseWorkOrdersToHistory")
-                .AddQueryOption("pWorkOrderIDs", $"'({workOrderToClose.WorkOrderID})'")
-                .AddQueryOption("pCompleteRequests", "'False'").Execute().FirstOrDefault();
+     ODataFunctionImportQueryableData result = DataToken.CreateQuery<ODataFunctionImportQueryableData>("CloseWorkOrdersToHistory")
+         .AddQueryOption("pWorkOrderIDs", $"'({workOrderToClose.WorkOrderID})'")
+         .AddQueryOption("pCompleteRequests", "'False'").Execute().FirstOrDefault();
 
-            Debug.WriteLine(result.FieldValue);
-        }
+     Debug.WriteLine(result.FieldValue);
+}
 ```
 ### Creating and Updating a Contact
 In this example we will be looking at creating and updating a supplier in MEX
 ```
 static Contact CreateContactWithFirstAndLastName(string firstName, string lastName)
-        {
-            Contact newContact = Contact.CreateContact(
-                0, // contact ID
-                firstName, // first name
-                true, // is primary contact
-                false, // is tax exempt
-                0, // customer discount percentage
-                0, // catalogue marked up ceiling
-                0, // non catalogue marked up ceiling
-                0, // catalogue marked up percentage
-                0, // non catalogue marked up percentage
-                0, // working day hours
-                0, // expected freight price
-                "Supplier", // contact type
-                1, // created by
-                DateTime.Now, // created date
-                1, // modified by
-                DateTime.Now, // modified date
-                true, // is active
-                DateTime.Now // added date time
-                );
+{
+     Contact newContact = Contact.CreateContact(
+         0, // contact ID
+         firstName, // first name
+         true, // is primary contact
+         false, // is tax exempt
+         0, // customer discount percentage
+         0, // catalogue marked up ceiling
+         0, // non catalogue marked up ceiling
+         0, // catalogue marked up percentage
+         0, // non catalogue marked up percentage
+         0, // working day hours
+         0, // expected freight price
+         "Supplier", // contact type
+         1, // created by
+         DateTime.Now, // created date
+         1, // modified by
+         DateTime.Now, // modified date
+         true, // is active
+         DateTime.Now // added date time
+     );
 
-            newContact.LastName = lastName;
+     newContact.LastName = lastName;
+         DataToken.AddToContacts(newContact);
+         DataToken.SaveChanges();
 
-            DataToken.AddToContacts(newContact);
-            DataToken.SaveChanges();
+     return newContact;
+}
 
-            return newContact;
-        }
+static void UpdateContactWithAddress(int contactID, string newAddress)
+{
+     Contact contact = DataToken.Contacts.Where(y => y.ContactID == contactID).FirstOrDefault();
+     contact.Address1 = newAddress;
 
-        static void UpdateContactWithAddress(int contactID, string newAddress)
-        {
-            Contact contact = DataToken.Contacts.Where(y => y.ContactID == contactID).FirstOrDefault();
-            contact.Address1 = newAddress;
-
-            DataToken.SaveChanges();
-        }
+     DataToken.SaveChanges();
+}
 ```
