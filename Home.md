@@ -17,5 +17,5 @@ In order to standardise the use of the MEX API we have also created a visual stu
 * Integration Examples
 * Dapper
 * Exposed Entities
-* MEX Support Disclaimer
+* [MEX Support Disclaimer](Support-Disclaimer)
 * Resources
