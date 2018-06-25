@@ -13,7 +13,7 @@ In order to standardise the use of the MEX API we have also created a visual stu
 ## Content
 
 * [Prerequisites](Prerequisites)
-* Authentication
+* [Authentication](Authentication)
 * Integration Examples
 * Dapper
 * Exposed Entities
