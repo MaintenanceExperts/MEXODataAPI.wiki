@@ -3,7 +3,7 @@ Dapper makes it easy to correctly parameterise queries, easily execute queries a
 Here are a few examples of Dapper used within the MEX API:
 
 ## Async Dapper Query
-In this example we look at an Asyncrounous Dapper query that returns a list of type T
+In this example we look at an Asynchronous Dapper query that returns a list of type T
 
 ```
 public async Task<List<T>> DynamicQueryAsync<T>(string query)
