@@ -17,3 +17,4 @@ This Wiki provides information on all things MEX API. Including the OData versio
 * [Exposed Entities](Exposed-Entities)
 * [MEX Support Disclaimer](Support-Disclaimer)
 * [Resources](Resources)
+* [Updating Odata Connected Service] (Updating Odata Connected Service)
