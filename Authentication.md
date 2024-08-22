@@ -6,7 +6,7 @@ In our project, a username and password must be predefined and we recommend that
 const string
 MEXUsername = "admin",
 MEXPassword = "admin",
-MEXURL = "https://trial.mex.com.au/MEXAPI/OData.svc"; // change this URL to your own MEX server, or you can use the API trial link for testing
+MEXURL = "{YOUR_MEX_URL}/OData.svc"; // change this URL to your own MEX server
 
 static MEXEntities DataToken { get; set; }
 .
